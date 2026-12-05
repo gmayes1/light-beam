@@ -351,10 +351,13 @@ def signature(tree, lang, data):
             return
         if n.child_count == 0:
             leaves.append((n.type, data[n.start_byte : n.end_byte]))
+            return
+        leaves.append(("<enter>", n.type.encode()))
         if lang == "python" and n.type == "block":
             leaves.append(("<block>", n.start_point[1].to_bytes(4, "big")))
         for c in n.children:
             go(c)
+        leaves.append(("<exit>", n.type.encode()))
 
     go(tree.root_node)
     return leaves, errors
