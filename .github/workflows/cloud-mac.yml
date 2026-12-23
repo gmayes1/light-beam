@@ -1,0 +1,47 @@
+name: Cloud Mac
+
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event.label.name || 'manual' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  mac:
+    name: Cloud Mac
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'cloud-mac'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      RESULTS: ${{ github.workspace }}/ci-results
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Record the machine
+        run: |
+          mkdir -p "$RESULTS"
+          { sw_vers; xcodebuild -version; swift --version; df -h /; } | tee "$RESULTS/machine.txt"
+
+      - name: Build the tools
+        run: ./build.sh 2>&1 | tee "$RESULTS/build.log"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cloud-mac-results
+          path: ci-results
+          retention-days: 14
