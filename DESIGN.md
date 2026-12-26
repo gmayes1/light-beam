@@ -8,7 +8,7 @@ description: "Headless bird-photo processing. The interface is a recipe file and
 
 Light Beam has no window. What people see is a finished JPEG, a report and terminal output.
 
-Layout follows Apple's [Human Interface Guidelines: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), as revised on 9 September 2026. Read this file before changing anything people see. If it and Apple's page disagree, Apple's page wins: fix this file in the same change.
+This file takes Apple's [Human Interface Guidelines: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), as revised on 9 September 2026, and settles what it means for a finished picture and its report. Read it before changing anything people see. If it and Apple's page disagree, Apple's page wins: fix this file in the same change.
 
 ## Pictures
 
@@ -27,18 +27,13 @@ Layout follows Apple's [Human Interface Guidelines: Layout](https://developer.ap
 1. Look at the finished picture at full size and at phone size.
 2. Try a bird near the edge of the frame, and a portrait frame.
 
-## If this gets a window or a screen
+## If this becomes a viewer or recipe editor
 
-A viewer or recipe editor would be the likely first case. The photo fills the window, and controls float over its edges.
+1. **The finished picture fills the window**, on neutral gray, never stretched.
+2. **Before and After is the main control.** It floats over the picture on Liquid Glass at the top, and holding a key does the same.
+3. **The recipe goes in an inspector on the trailing side**, in the order the tool works: subject, white balance, looks, crop. In a narrow window it is a sheet that leaves the bird in view.
+4. **The report's warnings come before its numbers.** "Too small for this size" belongs beside the crop that caused it.
+5. **The crop shows on the whole frame**, dimmed outside, with the room in front of the bird visible.
+6. On the Mac, nothing to press sits along the bottom edge. On iPad, the picture runs under the sidebar with `backgroundExtensionEffect()`.
 
-Follow the Layout page in full. The rules that shape a first version:
-
-- Start from system structures, such as `NavigationSplitView`, `TabView` or a `Form`.
-- Put the most important thing at the top, on the leading edge.
-- Choose layouts from size classes and available space, never from the device model or orientation.
-- Stay inside the safe areas. Only backgrounds run past them.
-- Use text styles so text follows Dynamic Type, and let rows stack as it grows.
-- Set controls apart from content with Liquid Glass and scroll edge effects, not solid bars.
-- On the Mac, keep controls and critical information away from the bottom of the window.
-
-Then replace this section with the real design: colors, type, spacing, components and known gaps.
+Then replace this section with the real screens and their known gaps.
